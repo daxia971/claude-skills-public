@@ -1,0 +1,8 @@
+{
+  "_note": "技能内容化候选队列示例。复制为 queue.json 后按自己的技能库填。status: pending=未写 / drafted=已成稿未发 / published=已发。发完一篇把 status 改 published 并填 published_date。角度(angle)只是初始建议,成稿时可调整。",
+  "queue": [
+    { "skill": "video-digest", "angle": "给我一个视频链接,还你一本电子书:我的视频知识流水线", "status": "pending", "published_date": null },
+    { "skill": "chat-memory", "angle": "让Claude记住我们聊过的每一句话:本地全文检索的长期记忆", "status": "pending", "published_date": null },
+    { "skill": "multi-llm-compare", "angle": "一个问题同时问几家大模型,再让Claude当裁判", "status": "pending", "published_date": null }
+  ]
+}
