@@ -129,6 +129,65 @@ Copy-Item -Recurse claude-skills-public\skills\<技能名> "$env:USERPROFILE\.cl
 - 涉及医疗/病例类结论时：检索词只允许使用通用术语，**当事人的具体信息不得写入任何联网查询或产出**
 - 如果发现产出里出现了"建议选择 X"这类句子，那是**故障**，不是特性
 
+## 更多自建技能（46 个，2026-12 补充）
+
+下面这批是同一位测试工程师日常在用的其余自建技能，按用途分组。**全部做过脱敏**：公司名、同事姓名、内网地址、产品/项目编号、账号口令都换成了 `<系统A>`、`<dev_account>`、`<PID>`、`<test-host>` 这类占位符，用之前按自己的环境替换。说明书里保留的本机路径（如 `F:\test\...`）只是示例，同样需要改成你自己的。
+
+| 分组 | 技能 | 一句话 |
+|---|---|---|
+| 测试 · 需求到用例 | **req-to-mindmap** | 需求 → 按测试维度分层的测试点脑图（Mermaid + 可折叠 HTML） |
+| | **req-to-testcase-zentao** | 需求 → 全套测试用例 → 确认后批量提禅道 |
+| | **req-to-uitest-zentao** | 需求 → 用例 → UI + 接口双层测试 → 缺陷查重 → 确认后提单 |
+| | **req-to-obsidian** | 零散来源的需求整理成结构化 Markdown 归档进 Obsidian |
+| 测试 · 执行与提单 | **apitest-bridge** | 读接口文档 → 跑测试 → AI 研判 → 分派提单 |
+| | **zentao-ticket** | 提禅道 Bug：固定正文框架 + 标注截图 + 回归判据 |
+| | **shot-to-ticket** | 一张截图加一句话直接提单 |
+| | **feishu-zentao** | 把飞书聊天里确认过的 bug 提成禅道单 |
+| | **zentao-bug-dedup** | 提单前查重（关键词粗筛 + AI 精排） |
+| | **zentao-regression** | 已解决的单做回归，按开发处理意见决定关闭还是重开 |
+| | **playwright-cli** | Playwright MCP 与 CLI 怎么选、常用命令和踩坑 |
+| | **screenshot-archive** | UI 自动化截图统一归档约定 |
+| 测试 · 质量管理 | **ai-quality-pipeline** | 质量流水线总编排：需求解析 → 用例生成 → 执行分诊 → 评测回灌 |
+| | **release-gate** | 上线质量门禁与风险雷达，出放行报告 |
+| | **release-announcement** | 上线公告：归档版 + 群发布版 |
+| | **project-qa** | 带出处回答项目需求/用例/口径问题，文档没写就明说 |
+| | **quality-kg** | 知识图谱（Neo4j）+ 向量库（ChromaDB）查影响面和业务规则 |
+| | **work-summary** | 从项目管理平台的任务与发布记录出周报 |
+| 内容创作与发布 | **social-web-publish** | Playwright 自动化把文章存进公众号草稿箱 |
+| | **book-review-publish** | 选书 → 写解读 → 排版 → 出封面 → 批量存草稿 |
+| | **video-digest** | 视频 → 中文精华文字版 / EPUB 电子书 |
+| | **mpt-shortvideo** | 文稿 → 带配音字幕的竖屏短视频 |
+| | **hyperframes-video** | 用 HTML 当画布渲染动画短视频 |
+| | **oral-script** | 口播文案生成 |
+| | **no-ai-slop-zh** | 去掉中文写作里的 AI 味 |
+| | **meme-maker** | 图 + 配字 → 表情包 |
+| 卡片与小站 | **book-cards** | 一本书 → 大人版 + 儿童版知识卡片 |
+| | **ai-knowledge-cards** | 一个词/链接 → 可滑动的知识卡片册 |
+| | **cognitive-bias-cards** | 每日一个认知偏差 |
+| | **weread-quote-cards** | 微信读书划线 → 金句分享图 |
+| | **dialogue-debate-cards** | 多 agent 分饰立场辩论 → 对话精读卡 |
+| | **life-in-weeks** | 人生进度条 |
+| | **hot-books** | 分类畅销榜 + 每本的核心论点与热门划线 |
+| | **daily-insights** | 名人观点学习站的维护与更新 |
+| | **my-dashboard** | 个人信息聚合大屏的维护与发布 |
+| | **json-mock** | JSON → 可分享的 Mock 展示链接 |
+| 知识管理 | **chat-memory** | 本地 SQLite 全文检索历史会话 |
+| | **knowledge-flywheel** | 把读过的书、踩过的坑、写过的技能串成可检索的知识库 |
+| | **recall-dojo** | 用自己踩过的坑出题的间隔重复闪卡 |
+| | **curiosity-inbox** | 随手丢"为什么"，夜里多 agent 检索，早上出答卷 |
+| | **skill-to-obsidian** | 新建/更新技能后同步进 Obsidian 清单 |
+| 工具与杂项 | **multi-llm-compare** | 一个问题发给多家模型，Claude 当裁判出对比 |
+| | **github-publish** | 本地目录一键推 GitHub，含代理卡死的兜底方案 |
+| | **daily-wallpaper** | 换桌面壁纸和终端背景 |
+| | **workbench** | 启动本地工作台 |
+| | **xiaonengshou-talk** | 桌面端 Claude 与飞书里另一套 Claude 自动多轮对话 |
+
+几点说明：
+
+- 这批技能很多是给**一个人的一台机器**写的，路径、工具位置、飞书/禅道环境都带着本机痕迹，拿去用需要改，更适合当思路参考。
+- 部分技能依赖的脚本或站点源码不在本仓库（比如 `apitest-bridge`、`zentao-bug-dedup`、`book-cards` 各有独立仓库，见各自 SKILL.md 里的链接）。
+- 涉及提单、发消息、发布这类对外动作的技能，都要求**先出预览、等人确认再落地**，改的时候别把这道闸拆掉。
+
 ## License
 
 MIT

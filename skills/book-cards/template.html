@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  book-cards 模板骨架。生成时：
+  1. 替换 {{书名}} {{作者}} {{一句话主旨}} 等占位
+  2. 大人版：按需增删 .card，追求精华（核心内容/人物/脉络/金句/启示）
+  3. 儿童版：多用 .scene 大 emoji、.flip 翻翻卡、.char 点击人物、.quiz 问答，语言浅显
+  4. 主色可按书的气质调整（示例 #a93267 玫红 / #5b6cff 蓝）
+  5. 全部内联，保持单文件自包含
+-->
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《{{书名}}》知识卡片</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,#fbeaea,#e6ecf7);color:#33232b;line-height:1.75;padding:16px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  .cover{background:linear-gradient(135deg,#c0392b,#a93267,#7d3c98);border-radius:28px;padding:36px 26px;color:#fff;text-align:center;box-shadow:0 14px 32px rgba(169,50,103,.4);margin-bottom:22px;}
+  .cover h1{font-size:36px;letter-spacing:4px;margin-bottom:6px;}
+  .cover .author{font-size:15px;opacity:.9;margin-bottom:16px;}
+  .cover .oneline{font-size:15.5px;background:rgba(0,0,0,.14);padding:12px 16px;border-radius:16px;display:inline-block;}
+  .switch{display:flex;gap:10px;margin-bottom:20px;}
+  .switch button{flex:1;border:none;padding:14px;border-radius:18px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .switch .on{background:#a93267;color:#fff;}.switch .off{background:#fff;color:#9a8a92;}
+  .card{background:#fff;border-radius:22px;padding:22px 20px;margin-bottom:16px;box-shadow:0 6px 18px rgba(120,80,110,.1);}
+  .card h2{font-size:19px;margin-bottom:12px;}
+  .pill{display:inline-block;background:#faeff5;color:#a93267;border-radius:12px;padding:3px 12px;font-size:13px;margin:3px 4px 3px 0;font-weight:600;}
+  .quote{background:linear-gradient(90deg,#fbf0f4,#fff);border-left:5px solid #c0392b;padding:12px 14px;border-radius:12px;margin:8px 0;font-size:14.5px;}
+  .hidden{display:none;}
+  /* 儿童版 */
+  .kid .card{background:#fffdf6;border:2px dashed #ffcf5c;}
+  .scene{text-align:center;font-size:52px;margin:10px 0;letter-spacing:4px;}
+  .flip{perspective:1000px;cursor:pointer;} .flip .inner{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:120px;} .flip.on .inner{transform:rotateY(180deg);}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;}
+  .flip .front{background:#fff3d6;} .flip .back{background:#ffe0e6;transform:rotateY(180deg);}
+  .char{display:inline-block;text-align:center;cursor:pointer;background:#fff6e0;border-radius:16px;padding:10px;width:30%;}
+  .quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:2px solid #cde9d2;background:#fff;border-radius:12px;cursor:pointer;font-family:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cover">
+    <h1>{{书名}}</h1>
+    <div class="author">{{作者}}</div>
+    <div class="oneline">{{一句话主旨}}</div>
+  </div>
+  <div class="switch">
+    <button id="btnAdult" class="on" onclick="show('adult')">👤 大人版</button>
+    <button id="btnKid" class="off" onclick="show('kid')">🧒 儿童版</button>
+  </div>
+
+  <div id="adult">
+    <!-- 大人版卡片：核心内容 / 人物 / 脉络 / 金句 / 启示 -->
+  </div>
+
+  <div id="kid" class="kid hidden">
+    <!-- 儿童版卡片：scene 大图 / flip 翻翻卡 / char 点击人物 / quiz 问答 / 小道理 -->
+  </div>
+
+  <div style="text-align:center;color:#a89;font-size:12px;padding:18px 0;">📚 《{{书名}}》知识卡片 · 供学习分享</div>
+</div>
+<script>
+  function show(v){var a=document.getElementById('adult'),k=document.getElementById('kid'),
+    ba=document.getElementById('btnAdult'),bk=document.getElementById('btnKid');
+    if(v==='adult'){a.classList.remove('hidden');k.classList.add('hidden');ba.className='on';bk.className='off';}
+    else{k.classList.remove('hidden');a.classList.add('hidden');bk.className='on';ba.className='off';}
+    window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>

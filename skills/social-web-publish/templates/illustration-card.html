@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- 公众号配图卡片模板
+     用法：替换标题/要点文字 → 用 Playwright 打开本文件 →
+     browser_take_screenshot 截 900x500 区域 → 得到 PNG 配图 →
+     经编辑器工具栏上传插入正文。
+     一篇文章 1-3 张：题图 1 张（放开头）、要点卡 1-2 张（放章节处）。
+     存图路径用 F 盘（如 F:\test\.claude\skills\social-web-publish\out\），别落 C 盘。
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  .card {
+    width:900px; height:500px; box-sizing:border-box;
+    background:linear-gradient(135deg,#fdf8f3 0%,#f7ede3 100%);
+    padding:60px 70px; position:relative; overflow:hidden;
+  }
+  .card::before {
+    content:""; position:absolute; right:-80px; top:-80px;
+    width:260px; height:260px; border-radius:50%;
+    background:rgba(193,79,58,0.08);
+  }
+  .tag { display:inline-block; font-size:20px; color:#c14f3a;
+         border:1px solid #c14f3a; border-radius:4px; padding:4px 14px;
+         letter-spacing:2px; margin-bottom:28px; }
+  h1 { font-size:44px; color:#332c26; line-height:1.4; margin:0 0 30px; letter-spacing:1px; }
+  h1 em { font-style:normal; color:#c14f3a; }
+  .points { font-size:24px; color:#6b5d50; line-height:2; }
+  .points b { color:#c14f3a; margin-right:10px; }
+  .foot { position:absolute; bottom:36px; left:70px;
+          font-size:18px; color:#b3a493; letter-spacing:3px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="tag">栏目/主题标签</div>
+  <h1>大标题文字，<em>重点词</em>用主色</h1>
+  <div class="points">
+    <div><b>·</b> 要点一，一行说完</div>
+    <div><b>·</b> 要点二，一行说完</div>
+    <div><b>·</b> 要点三，一行说完</div>
+  </div>
+  <div class="foot"><公众号名></div>
+</div>
+</body>
+</html>

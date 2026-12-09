@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>meme</title>
+<style>
+  html,body{margin:0;padding:0;background:#fff;
+    font-family:"Impact","PingFang SC","Microsoft YaHei",sans-serif;}
+  #meme{position:relative;background:#fff;width:600px;margin:0;overflow:hidden}
+  #meme img{display:block;width:100%;height:auto}
+
+  /* classic: 文字压在图上 */
+  .overlay{position:absolute;left:0;right:0;text-align:center;padding:0 12px;
+    color:#fff;font-weight:800;line-height:1.05;
+    text-transform:none;letter-spacing:1px;
+    -webkit-text-stroke:2px #000;
+    text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;}
+  .overlay.top{top:10px}
+  .overlay.bottom{bottom:10px}
+
+  /* caption: 白条大字 */
+  .band{background:#fff;color:#111;text-align:center;font-weight:800;
+    line-height:1.25;padding:14px 16px;word-break:break-word;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;}
+</style>
+</head>
+<body>
+<div id="meme"></div>
+
+<script>
+/* ====== 由 meme-maker 技能填充 ====== */
+var CFG = {
+  style: "caption",
+  imageSrc: "",          // data:image/...;base64,  或 file:/// 路径
+  top: "顶部文字",
+  bottom: "底部文字",
+  width: 600,
+  fontSize: 0            // 0 = 自适应
+};
+/* =================================== */
+
+(function(){
+  var m = document.getElementById('meme');
+  m.style.width = (CFG.width||600) + "px";
+  var fs = CFG.fontSize || Math.round((CFG.width||600) * 0.075);
+
+  function esc(s){ return (s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var img = '<img src="'+CFG.imageSrc+'" alt="">';
+
+  if(CFG.style === "classic"){
+    var html = img;
+    if(CFG.top)    html += '<div class="overlay top" style="font-size:'+fs+'px">'+esc(CFG.top)+'</div>';
+    if(CFG.bottom) html += '<div class="overlay bottom" style="font-size:'+fs+'px">'+esc(CFG.bottom)+'</div>';
+    m.innerHTML = html;
+  } else { // caption
+    var h = "";
+    if(CFG.top)    h += '<div class="band" style="font-size:'+fs+'px">'+esc(CFG.top)+'</div>';
+    h += img;
+    if(CFG.bottom) h += '<div class="band" style="font-size:'+fs+'px">'+esc(CFG.bottom)+'</div>';
+    m.innerHTML = h;
+  }
+
+  // 图片加载后把 body 收成 meme 尺寸，方便整页截图
+  var im = m.querySelector('img');
+  function fit(){ document.body.style.width = m.offsetWidth + "px"; document.body.style.height = m.offsetHeight + "px"; }
+  if(im){ im.complete ? fit() : im.addEventListener('load', fit); im.addEventListener('error', fit); }
+  else fit();
+})();
+</script>
+</body>
+</html>

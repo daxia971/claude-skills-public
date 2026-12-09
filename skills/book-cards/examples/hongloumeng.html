@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《红楼梦》知识卡片</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,#fbeaea 0%,#f3e6f7 50%,#e6ecf7 100%);color:#33232b;line-height:1.75;padding:16px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  .cover{background:linear-gradient(135deg,#c0392b 0%,#a93267 55%,#7d3c98 100%);border-radius:28px;
+    padding:36px 26px;color:#fff;text-align:center;box-shadow:0 14px 32px rgba(169,50,103,.4);margin-bottom:22px;position:relative;overflow:hidden;}
+  .cover::after{content:"🏯";position:absolute;font-size:150px;right:-28px;bottom:-38px;opacity:.14;}
+  .cover .tag{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:20px;font-size:13px;margin-bottom:14px;}
+  .cover h1{font-size:36px;letter-spacing:4px;margin-bottom:6px;}
+  .cover .author{font-size:15px;opacity:.92;margin-bottom:16px;}
+  .cover .oneline{font-size:15.5px;background:rgba(0,0,0,.14);padding:12px 16px;border-radius:16px;display:inline-block;}
+  .switch{display:flex;gap:10px;margin-bottom:20px;}
+  .switch button{flex:1;border:none;padding:14px;border-radius:18px;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;}
+  .switch .on{background:#a93267;color:#fff;box-shadow:0 6px 16px rgba(169,50,103,.4);}
+  .switch .off{background:#fff;color:#9a8a92;}
+  .card{background:#fff;border-radius:22px;padding:22px 20px;margin-bottom:16px;box-shadow:0 6px 18px rgba(120,80,110,.1);}
+  .card h2{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .card h2 .emoji{font-size:24px;}
+  .card p{margin-bottom:9px;font-size:15px;color:#463642;}
+  .pill{display:inline-block;background:#faeff5;color:#a93267;border-radius:12px;padding:3px 12px;font-size:13px;margin:3px 4px 3px 0;font-weight:600;}
+  .quote{background:linear-gradient(90deg,#fbf0f4,#fff);border-left:5px solid #c0392b;padding:12px 14px;border-radius:12px;margin:8px 0;font-size:14.5px;color:#5a3642;}
+  .quote small{color:#a98;display:block;margin-top:4px;font-size:12px;}
+  .fam{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .fam div{flex:1;min-width:120px;background:#f7f0f7;border-radius:14px;padding:10px;text-align:center;font-size:14px;}
+  .fam .big{font-size:26px;display:block;}
+  .hidden{display:none;}
+  .foot{text-align:center;color:#a89aa2;font-size:12px;padding:18px 0;}
+  /* 儿童版 */
+  .kid .card{background:#fffdf6;border:2px dashed #ffcf5c;}
+  .kid .card h2{color:#e07b00;}
+  .scene{text-align:center;font-size:52px;margin:10px 0;letter-spacing:4px;}
+  .flip{perspective:1000px;cursor:pointer;}
+  .flip .inner{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:120px;}
+  .flip.on .inner{transform:rotateY(180deg);}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;}
+  .flip .front{background:#fff3d6;color:#a06000;font-weight:700;font-size:16px;}
+  .flip .back{background:#ffe0e6;color:#a93267;transform:rotateY(180deg);font-size:14.5px;}
+  .flip .hint{font-size:12px;opacity:.7;margin-top:8px;font-weight:400;}
+  .chars{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;margin:8px 0;}
+  .char{text-align:center;cursor:pointer;background:#fff6e0;border-radius:16px;padding:10px 6px;width:30%;transition:.15s;}
+  .char:active{transform:scale(.94);}
+  .char .av{font-size:36px;}
+  .char .nm{font-size:13px;font-weight:700;color:#a06000;margin-top:2px;}
+  .charinfo{background:#fff0f3;border-radius:14px;padding:12px;margin-top:10px;font-size:14.5px;color:#a93267;min-height:20px;text-align:center;}
+  .quiz{background:#eefaf0;border-radius:16px;padding:14px;margin-top:8px;}
+  .quiz .q{font-weight:700;color:#2e7d32;margin-bottom:10px;}
+  .quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:2px solid #cde9d2;background:#fff;border-radius:12px;font-size:14.5px;cursor:pointer;font-family:inherit;}
+  .quiz button.right{background:#c8f0d0;border-color:#4caf50;}
+  .quiz button.wrong{background:#ffd6d6;border-color:#e57373;}
+  .big-line{text-align:center;font-size:17px;font-weight:700;color:#e07b00;margin:8px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="cover">
+    <div class="tag">中国古典小说巅峰 · 四大名著之首</div>
+    <h1>红楼梦</h1>
+    <div class="author">[清] 曹雪芹　著</div>
+    <div class="oneline">🌸 一个大家族由盛到衰，一段还泪的痴情</div>
+  </div>
+
+  <div class="switch">
+    <button id="btnAdult" class="on" onclick="show('adult')">👤 大人版</button>
+    <button id="btnKid" class="off" onclick="show('kid')">🧒 儿童版</button>
+  </div>
+
+  <!-- ============ 大人版（更精华） ============ -->
+  <div id="adult">
+
+    <div class="card">
+      <h2><span class="emoji">📖</span>一分钟读懂</h2>
+      <p>《红楼梦》以<b>贾府（贾家）由鼎盛走向衰败</b>为大背景，讲述了贾宝玉、林黛玉、薛宝钗之间的爱情婚姻悲剧，以及大观园里众多女子的命运。</p>
+      <p>它借一个贵族家庭的兴衰，写尽了<b>繁华终成空、盛极而衰</b>的人生与时代悲凉，被誉为中国封建社会的"百科全书"。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🏛️</span>四大家族（护官符）</h2>
+      <div class="fam">
+        <div><span class="big">🏯</span><b>贾</b><br>贾不假，白玉为堂金作马</div>
+        <div><span class="big">📜</span><b>史</b><br>阿房宫，三百里，住不下金陵一个史</div>
+      </div>
+      <div class="fam">
+        <div><span class="big">💰</span><b>王</b><br>东海缺少白玉床，龙王来请金陵王</div>
+        <div><span class="big">❄️</span><b>薛</b><br>丰年好大雪，珍珠如土金如铁</div>
+      </div>
+      <p style="margin-top:8px;">四家<b>一荣俱荣、一损俱损</b>，盘根错节，也一起走向衰亡。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">💔</span>核心三人：木石前盟 vs 金玉良缘</h2>
+      <p>🌿 <b>贾宝玉</b>：衔玉而生的贵公子，厌恶功名，痴情率真。</p>
+      <p>🍃 <b>林黛玉</b>：才情绝世、敏感多愁，与宝玉是"木石前盟"——前世还泪之缘。</p>
+      <p>🌼 <b>薛宝钗</b>：端庄稳重、通达世故，与宝玉有"金玉良缘"之说。</p>
+      <p style="margin-top:6px;">最终：宝玉娶宝钗（掉包计），黛玉泪尽而逝，宝玉出家——<b>爱情与理想双双幻灭</b>。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🌺</span>金陵十二钗 · 命运判词</h2>
+      <div class="quote">可叹停机德，堪怜咏絮才。玉带林中挂，金簪雪里埋。<small>—— 黛玉（林）与宝钗（雪/薛）的结局</small></div>
+      <div class="quote">凡鸟偏从末世来，都知爱慕此生才……<small>—— 王熙凤，机关算尽反误了卿卿性命</small></div>
+      <div class="quote">画梁春尽落香尘……擅风情，秉月貌，便是败家的根本。<small>—— 判词暗示众女子悲剧命运</small></div>
+      <p style="font-size:13.5px;color:#8a7;">曹雪芹早在第五回用"判词"预示了每个人的结局，是全书精妙的伏笔。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🎭</span>为什么它是巅峰</h2>
+      <span class="pill">人物立体（400+ 角色）</span><span class="pill">草蛇灰线·伏笔千里</span>
+      <span class="pill">诗词曲赋皆一流</span><span class="pill">写实与象征交融</span>
+      <span class="pill">真假虚实（太虚幻境）</span><span class="pill">悲剧美学的极致</span>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">✨</span>名句 · 直抵人心</h2>
+      <div class="quote">满纸荒唐言，一把辛酸泪。都云作者痴，谁解其中味。</div>
+      <div class="quote">假作真时真亦假，无为有处有还无。</div>
+      <div class="quote">世事洞明皆学问，人情练达即文章。</div>
+      <div class="quote">机关算尽太聪明，反算了卿卿性命。<small>—— 说王熙凤</small></div>
+      <div class="quote">好一似食尽鸟投林，落了片白茫茫大地真干净！<small>—— 《飞鸟各投林》结局意象</small></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🎯</span>它想告诉我们</h2>
+      <p>· <b>繁华无常</b>：再鼎盛的家族也可能"忽喇喇似大厦倾"。</p>
+      <p>· <b>真情可贵</b>：在利益与礼教里，宝黛的真心显得格外珍贵又脆弱。</p>
+      <p>· <b>看破与慈悲</b>：从"好了歌"到白茫茫大地，是对人生欲望的深刻反思。</p>
+    </div>
+
+  </div>
+
+  <!-- ============ 儿童版（多图形 + 互动） ============ -->
+  <div id="kid" class="kid hidden">
+
+    <div class="card">
+      <h2><span class="emoji">🌸</span>这是一个什么故事</h2>
+      <div class="scene">🏯👦💎</div>
+      <p>很久很久以前，有一个又大又有钱的大家族，叫<b>贾（jiǎ）家</b>。家里有个含着一块玉出生的男孩，叫<b>贾宝玉</b>。他和两个很特别的女孩子一起在美丽的大花园（大观园）里长大——这就是《红楼梦》。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">👀</span>点一点，认识主角</h2>
+      <div class="chars">
+        <div class="char" onclick="who('宝玉')"><div class="av">👦</div><div class="nm">贾宝玉</div></div>
+        <div class="char" onclick="who('黛玉')"><div class="av">🌿</div><div class="nm">林黛玉</div></div>
+        <div class="char" onclick="who('宝钗')"><div class="av">🌼</div><div class="nm">薛宝钗</div></div>
+      </div>
+      <div class="chars">
+        <div class="char" onclick="who('凤姐')"><div class="av">💃</div><div class="nm">王熙凤</div></div>
+        <div class="char" onclick="who('贾母')"><div class="av">👵</div><div class="nm">贾母</div></div>
+        <div class="char" onclick="who('刘姥姥')"><div class="av">👩‍🌾</div><div class="nm">刘姥姥</div></div>
+      </div>
+      <div class="charinfo" id="charinfo">👆 点点上面的小人，看看他们是谁～</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🎴</span>翻翻卡：花园里的秘密</h2>
+      <div class="flip" onclick="this.classList.toggle('on')">
+        <div class="inner">
+          <div class="face front">🌷 大观园是个什么地方？<div class="hint">（点我翻开）</div></div>
+          <div class="face back">是贾家为女孩子们建的超大花园，里面有小河、亭子、花草，姐姐妹妹们在这里写诗、玩耍、过节～ 🎏</div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('on')" style="margin-top:10px;">
+        <div class="inner">
+          <div class="face front">💎 宝玉的玉有什么特别？<div class="hint">（点我翻开）</div></div>
+          <div class="face back">他一出生嘴里就含着一块会发光的玉，大家都觉得他很不一般，这块玉还藏着一个神奇的传说哦！ ✨</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🧩</span>小小知识问答</h2>
+      <div class="quiz">
+        <div class="q">Q：《红楼梦》里那个又大又漂亮的花园叫什么？</div>
+        <button onclick="ans(this,false)">A. 动物园 🦁</button>
+        <button onclick="ans(this,true)">B. 大观园 🌸</button>
+        <button onclick="ans(this,false)">C. 游乐园 🎡</button>
+        <div id="quizmsg" style="margin-top:8px;font-weight:700;color:#2e7d32;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🦋</span>故事教我们的小道理</h2>
+      <div class="scene">🌸➡️🍂</div>
+      <p>再热闹、再有钱的大家庭，也会有落幕的一天。所以呀——</p>
+      <div class="big-line">🌟 要珍惜身边的人，珍惜现在的好时光 🌟</div>
+      <p style="text-align:center;font-size:13.5px;color:#b58;">也要做一个善良、真诚、有真心的人。</p>
+    </div>
+
+  </div>
+
+  <div class="foot">📚 《红楼梦》知识卡片 · 供学习分享 · 判词名句为原著经典</div>
+</div>
+
+<script>
+  function show(v){
+    var a=document.getElementById('adult'),k=document.getElementById('kid');
+    var ba=document.getElementById('btnAdult'),bk=document.getElementById('btnKid');
+    if(v==='adult'){a.classList.remove('hidden');k.classList.add('hidden');ba.className='on';bk.className='off';}
+    else{k.classList.remove('hidden');a.classList.add('hidden');bk.className='on';ba.className='off';}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  var info={
+    '宝玉':'👦 贾宝玉：含玉出生的男主角，善良、爱和姐妹们玩，不喜欢死读书。',
+    '黛玉':'🌿 林黛玉：聪明爱写诗，心思细腻爱哭，和宝玉最要好。',
+    '宝钗':'🌼 薛宝钗：漂亮又懂事，做事周到，很受长辈喜欢。',
+    '凤姐':'💃 王熙凤：贾家的大管家，能干又厉害，嘴巴很会说话。',
+    '贾母':'👵 贾母：全家最年长、最有威望的老奶奶，最疼宝玉和黛玉。',
+    '刘姥姥':'👩‍🌾 刘姥姥：一个乡下老奶奶，进大观园闹了很多有趣的笑话～'
+  };
+  function who(n){document.getElementById('charinfo').innerText=info[n];}
+  function ans(btn,ok){
+    var box=btn.parentNode, btns=box.querySelectorAll('button');
+    btns.forEach(function(b){b.disabled=true;});
+    if(ok){btn.className='right';document.getElementById('quizmsg').innerText='🎉 答对啦！就是大观园～';}
+    else{btn.className='wrong';document.getElementById('quizmsg').style.color='#c62828';document.getElementById('quizmsg').innerText='再想想～ 正确答案是 B 大观园 🌸';
+      btns.forEach(function(b){if(b.innerText.indexOf('大观园')>-1)b.className='right';});}
+  }
+</script>
+</body>
+</html>

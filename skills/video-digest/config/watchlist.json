@@ -1,0 +1,10 @@
+{
+  "_note": "关注名单。人名 -> YouTube 频道地址(用 @handle/videos 最稳)。下面是示例,首次使用请核实并按需增删。yt-dlp 遇到错误的 handle 会直接报错,是自纠的。recentCount 覆盖默认取几条。",
+  "recentCount": 3,
+  "people": [
+    { "name": "Lex Fridman", "channel": "https://www.youtube.com/@lexfridman/videos", "enabled": true },
+    { "name": "Dwarkesh Patel", "channel": "https://www.youtube.com/@DwarkeshPatel/videos", "enabled": true },
+    { "name": "Y Combinator", "channel": "https://www.youtube.com/@ycombinator/videos", "enabled": true },
+    { "name": "a16z", "channel": "https://www.youtube.com/@a16z/videos", "enabled": false }
+  ]
+}

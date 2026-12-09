@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>测试点脑图</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:#f1f5f9;color:#0f172a;line-height:1.5;padding:24px 16px}
+  .wrap{max-width:960px;margin:0 auto}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .bar h1{font-size:18px;font-weight:800}
+  .bar .n{font-size:13px;color:#64748b;margin-right:auto}
+  .btn{border:1px solid #e2e8f0;background:#fff;padding:7px 13px;border-radius:9px;font-size:13px;cursor:pointer}
+  .btn:hover{background:#eef2ff}
+  .tree{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 4px 16px rgba(2,6,23,.06);overflow:auto}
+  .node{position:relative}
+  .node .label{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9px;font-size:14px;margin:4px 0}
+  .node .toggle{cursor:pointer;user-select:none;color:#94a3b8;font-size:11px;width:14px;display:inline-block}
+  .children{margin-left:22px;padding-left:16px;border-left:2px dashed #e2e8f0}
+  .children.collapsed{display:none}
+  .lv0>.label{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font-weight:700;font-size:16px}
+  .lv1>.label{background:#ede9fe;color:#6d28d9;font-weight:600}
+  .lv2>.label{background:#f1f5f9;color:#0f172a}
+  .lv3>.label,.lv4>.label{color:#475569;background:transparent}
+  .lv3>.label::before,.lv4>.label::before{content:"•";color:#c4b5fd;margin-right:2px}
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <h1>🧠 测试点脑图</h1>
+    <span class="n" id="count"></span>
+    <button class="btn" id="expand">展开/折叠全部</button>
+    <button class="btn" id="md">复制 Markdown</button>
+    <button class="btn" id="mm">复制 Mermaid</button>
+  </div>
+  <div class="tree" id="tree"></div>
+  <footer>由 req-to-mindmap 生成 · 可双击打开 / 发给同事</footer>
+</div>
+<script>
+"use strict";
+const DATA = /*__DATA__*/null;
+
+const $=id=>document.getElementById(id);
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function nm(n){ return n.name||n.title||''; }
+function kids(n){ return n.children||[]; }
+function countNodes(n){ let c=1; kids(n).forEach(k=>c+=countNodes(k)); return c; }
+
+function renderNode(n,lv){
+  const cs=kids(n), has=cs&&cs.length;
+  let h='<div class="node lv'+lv+'">';
+  h+='<span class="label">'+(has?'<span class="toggle">▾</span>':'')+esc(nm(n))+'</span>';
+  if(has) h+='<div class="children">'+cs.map(c=>renderNode(c,lv+1)).join('')+'</div>';
+  return h+'</div>';
+}
+function render(){
+  if(!DATA){ $('tree').innerHTML='<p style="color:#94a3b8">（无数据）</p>'; return; }
+  $('tree').innerHTML=renderNode(DATA,0);
+  $('count').textContent='共 '+(countNodes(DATA)-1)+' 个测试点';
+  $('tree').querySelectorAll('.toggle').forEach(t=>t.onclick=()=>{
+    const ch=t.closest('.label').nextElementSibling; if(!ch) return;
+    const col=ch.classList.toggle('collapsed'); t.textContent=col?'▸':'▾';
+  });
+}
+let collapsed=false;
+$('expand').onclick=()=>{
+  collapsed=!collapsed;
+  $('tree').querySelectorAll('.children').forEach((c,i)=>{ if(i) c.classList.toggle('collapsed',collapsed); });
+  $('tree').querySelectorAll('.toggle').forEach((t,i)=>{ if(i) t.textContent=collapsed?'▸':'▾'; });
+};
+function toMd(n,lv,out){ out.push(lv===0?('# '+nm(n)):('  '.repeat(lv-1)+'- '+nm(n))); kids(n).forEach(k=>toMd(k,lv+1,out)); return out; }
+function toMm(n,lv,out){ const t=nm(n).replace(/[()（）:：]/g,' ').trim(); out.push(lv===0?('  root(('+t+'))'):('  '.repeat(lv+1)+t)); kids(n).forEach(k=>toMm(k,lv+1,out)); return out; }
+function copy(text,msg){ navigator.clipboard.writeText(text).then(()=>alert(msg)).catch(()=>{
+  const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); ta.remove(); alert(msg); }); }
+$('md').onclick=()=>DATA&&copy(toMd(DATA,0,[]).join('\n'),'已复制 Markdown 大纲');
+$('mm').onclick=()=>DATA&&copy('mindmap\n'+toMm(DATA,0,[]).join('\n'),'已复制 Mermaid 脑图代码');
+render();
+</script>
+</body>
+</html>

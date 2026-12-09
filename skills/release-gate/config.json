@@ -1,0 +1,41 @@
+{
+  "_说明": "release-gate 门禁阈值与风险权重。按你们组的放行标准改这里即可，技能读这份配置判定。",
+
+  "severityWeight": { "1": 8, "2": 4, "3": 2, "4": 1, "_说明": "禅道 severity：1=最严重。风险分=Σ(未关闭bug×对应权重)" },
+
+  "riskLevel": {
+    "_说明": "按模块风险分区间划红黄绿",
+    "green_max": 10,
+    "yellow_max": 25,
+    "red": ">25"
+  },
+
+  "convergeDays": 3,
+
+  "presets": {
+    "release": {
+      "label": "上线门禁",
+      "gates": [
+        { "id": "openP1P2",   "name": "P1/P2 遗留缺陷",          "threshold": "= 0",   "level": "red" },
+        { "id": "closeRate",  "name": "缺陷关闭率",              "threshold": ">= 0.95", "level": "red" },
+        { "id": "caseExec",   "name": "用例执行率",              "threshold": ">= 1.0",  "level": "yellow" },
+        { "id": "casePass",   "name": "用例通过率",              "threshold": ">= 0.98", "level": "red" },
+        { "id": "smokePass",  "name": "冒烟用例全过",            "threshold": "== true", "level": "red" },
+        { "id": "converge",   "name": "缺陷收敛(近N天关闭≥新增)", "threshold": "== true", "level": "yellow" }
+      ]
+    },
+    "smoke": {
+      "label": "提测门禁",
+      "gates": [
+        { "id": "openP1",       "name": "阻塞级(P1)缺陷",     "threshold": "= 0",     "level": "red" },
+        { "id": "smokePass",    "name": "冒烟用例全过",       "threshold": "== true", "level": "red" },
+        { "id": "storyCoverage","name": "需求用例覆盖率",     "threshold": ">= 0.9",  "level": "yellow" },
+        { "id": "hasBuild",     "name": "有可用构建(build)",  "threshold": "== true", "level": "yellow" }
+      ]
+    }
+  },
+
+  "verdictRule": {
+    "_说明": "任一 red 门禁 fail → red(卡住)；仅 yellow fail → yellow(有条件放行)；全过 → green(放行)"
+  }
+}

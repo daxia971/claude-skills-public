@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI 知识卡片</title>
+<style>
+  :root{
+    --bg:#0f1220; --card:#1a1f36; --ink:#eef1fb; --sub:#9aa3c4; --line:#2a3050;
+    --accent:#6c8cff; --accent2:#a06cff; --glow:0 10px 40px rgba(80,110,255,.25);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1c2140,#0f1220);color:var(--ink);
+    line-height:1.7;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 14px 40px}
+  .head{max-width:640px;width:100%;text-align:center;margin-bottom:14px}
+  .head .kicker{font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+  .head h1{margin:8px 0 4px;font-size:26px;font-weight:800}
+  .head .sub{color:var(--sub);font-size:13px}
+  .head .src{color:var(--sub);font-size:11px;margin-top:8px;opacity:.7}
+
+  .deck{max-width:640px;width:100%;position:relative}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 2px 16px;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:center;flex:0 0 100%;min-height:380px;background:linear-gradient(160deg,#1d2340,#161a30);
+    border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:var(--glow);display:flex;flex-direction:column}
+  .card .type{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:12px;color:var(--accent);
+    background:rgba(108,140,255,.12);border:1px solid rgba(108,140,255,.25);border-radius:20px;padding:5px 13px;letter-spacing:1px}
+  .card h2{font-size:22px;margin:16px 0 12px;font-weight:750;line-height:1.4}
+  .card .body{font-size:16px;color:#d7dcf2}
+  .card .body p{margin:0 0 10px}
+  .card .body ul{margin:6px 0;padding-left:2px;list-style:none}
+  .card .body li{margin:9px 0;padding-left:24px;position:relative}
+  .card .body li:before{content:"▸";position:absolute;left:2px;color:var(--accent)}
+  .card .body b{color:#fff}
+  .card .idx{margin-top:auto;padding-top:16px;color:var(--sub);font-size:12px}
+
+  .nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+  .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:20px;cursor:pointer;transition:.15s}
+  .nav button:hover{border-color:var(--accent);color:var(--accent)}
+  .dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:280px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:.15s}
+  .dot.on{background:var(--accent);transform:scale(1.35)}
+  .foot{max-width:640px;width:100%;text-align:center;color:var(--sub);font-size:11px;margin-top:20px;line-height:1.7}
+  .foot .dl{margin-top:10px}
+  .foot button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 16px;font-size:13px;cursor:pointer}
+  .foot button:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="kicker">AI 知识卡片</div>
+  <h1 id="topic"></h1>
+  <div class="sub" id="subtitle"></div>
+  <div class="src" id="src"></div>
+</div>
+
+<div class="deck">
+  <div class="track" id="track"></div>
+  <div class="nav">
+    <button id="prev">‹</button>
+    <div class="dots" id="dots"></div>
+    <button id="next">›</button>
+  </div>
+</div>
+
+<div class="foot">
+  <div>左右滑动 / ← → 翻卡 · 共 <span id="n">0</span> 张</div>
+  <div class="dl"><button id="save">⬇ 保存当前卡为图片</button></div>
+</div>
+
+<script>
+/* ===== 卡片数据：由技能生成时替换整个 DECK 对象 ===== */
+var DECK = {
+  topic: "检索增强生成（RAG）",
+  subtitle: "Retrieval-Augmented Generation",
+  source: "示例卡片 · 由 AI 知识卡片技能生成",
+  cards: [
+    {icon:"🎯", type:"一句话是什么", title:"让大模型“开卷考试”",
+     body:"<p>先从你的资料库里<b>检索</b>出相关内容，再带着这些资料去<b>生成</b>答案——而不是纯靠模型脑子里背下来的东西回答。</p>"},
+    {icon:"🧩", type:"核心概念", title:"四个关键部件",
+     body:"<ul><li><b>检索器 Retriever</b>：负责找相关资料</li><li><b>Embedding 向量化</b>：把文字变成可比较相似度的数字</li><li><b>向量库 Vector DB</b>：存放文档向量、支持相似检索</li><li><b>生成器 LLM</b>：拿着资料写出最终答案</li></ul>"},
+    {icon:"⚙️", type:"它怎么运作", title:"四步闭环",
+     body:"<ul><li>①把文档切块，转成向量存入向量库</li><li>②用户提问也转成向量</li><li>③按相似度检索出最相关的几段</li><li>④把“问题 + 检索到的资料”一起喂给 LLM 生成答案</li></ul>"},
+    {icon:"🌰", type:"生活类比", title:"开卷考试 / 带小抄",
+     body:"<p>不用把整本书背下来（那是模型的参数记忆），考试时<b>翻到相关那一页</b>照着答——又准又能标出处。</p>"},
+    {icon:"✅", type:"解决什么问题", title:"为什么要用它",
+     body:"<ul><li>缓解<b>幻觉</b>：有据可依，不瞎编</li><li>用上<b>私有/最新</b>知识，不受训练截止时间限制</li><li>答案<b>可溯源</b>，能给出处</li><li>比微调更<b>便宜灵活</b>，改资料即可更新</li></ul>"},
+    {icon:"⚠️", type:"常见误区", title:"别踩这几个坑",
+     body:"<ul><li>RAG ≠ 简单“搜索+粘贴”</li><li><b>检索质量决定上限</b>：垃圾进、垃圾出</li><li>切块大小、Embedding 选择很关键</li><li>它<b>不更新</b>模型参数，只在推理时补资料</li></ul>"},
+    {icon:"💡", type:"记忆钩子", title:"一句话记住",
+     body:"<p style='font-size:22px;text-align:center;margin-top:30px'>“<b>先查资料，再答题。</b>”</p>"},
+    {icon:"🔗", type:"延伸一步", title:"想深入可以看",
+     body:"<ul><li>Chunking 切块策略</li><li>Hybrid Search：关键词 + 向量混合检索</li><li>Rerank 重排提升相关性</li><li>GraphRAG、RAGAS 评估</li></ul>"}
+  ]
+};
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  $("topic").textContent=DECK.topic;
+  $("subtitle").textContent=DECK.subtitle||"";
+  $("src").textContent=DECK.source||"";
+  $("n").textContent=DECK.cards.length;
+  var track=$("track"),dots=$("dots");
+  DECK.cards.forEach(function(c,i){
+    var el=document.createElement("div");el.className="card";
+    el.innerHTML='<span class="type">'+c.icon+' '+c.type+'</span>'
+      +'<h2>'+c.title+'</h2><div class="body">'+c.body+'</div>'
+      +'<div class="idx">'+(i+1)+' / '+DECK.cards.length+'</div>';
+    track.appendChild(el);
+    var d=document.createElement("div");d.className="dot"+(i===0?" on":"");
+    d.onclick=function(){go(i);};dots.appendChild(d);
+  });
+  var cur=0;
+  function go(i){cur=Math.max(0,Math.min(DECK.cards.length-1,i));
+    track.children[cur].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+    [].forEach.call(dots.children,function(d,j){d.classList.toggle("on",j===cur);});}
+  $("prev").onclick=function(){go(cur-1);};
+  $("next").onclick=function(){go(cur+1);};
+  document.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1);});
+  // 滚动同步 dots
+  var t;track.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){
+    var idx=Math.round(track.scrollLeft/track.children[0].offsetWidth);
+    if(idx!==cur){cur=idx;[].forEach.call(dots.children,function(d,j){d.classList.toggle("on",j===cur);});}
+  },80);});
+  // 保存当前卡为图片（用浏览器截图 API 不通用，改为提示）
+  $("save").onclick=function(){
+    alert("想保存图片：手机长按当前卡片截图即可～\n（后续可加 Canvas 导出）");
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上线放行报告</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--line:#21262d;--txt:#e6edf3;--dim:#8b949e;
+    --green:#3fb950;--yellow:#d29922;--red:#f85149;--accent:#58a6ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+    padding:26px 16px 60px;line-height:1.6}
+  .wrap{max-width:920px;margin:0 auto}
+  header{margin-bottom:20px}
+  header h1{font-size:24px;font-weight:800}
+  header .meta{color:var(--dim);font-size:13px;margin-top:6px}
+  .verdict{border-radius:16px;padding:20px 22px;margin:18px 0 24px;border:1px solid var(--line);
+    display:flex;align-items:center;gap:18px}
+  .verdict.green{background:rgba(63,185,80,.12);border-color:var(--green)}
+  .verdict.yellow{background:rgba(210,153,34,.12);border-color:var(--yellow)}
+  .verdict.red{background:rgba(248,81,73,.12);border-color:var(--red)}
+  .verdict .big{font-size:30px;font-weight:800;white-space:nowrap}
+  .verdict.green .big{color:var(--green)} .verdict.yellow .big{color:var(--yellow)} .verdict.red .big{color:var(--red)}
+  .verdict .sum{color:var(--dim);font-size:14px}
+  h2{font-size:16px;margin:24px 0 12px;padding-left:10px;border-left:3px solid var(--accent)}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+  .m{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .m .k{color:var(--dim);font-size:12px} .m .v{font-size:20px;font-weight:800;margin-top:3px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600;font-size:12px;background:#11161d}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .pill.pass{background:rgba(63,185,80,.18);color:var(--green)}
+  .pill.fail{background:rgba(248,81,73,.18);color:var(--red)}
+  .pill.warn{background:rgba(210,153,34,.18);color:var(--yellow)}
+  .pill.skip{background:rgba(139,148,158,.18);color:var(--dim)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+  .dot.green{background:var(--green)} .dot.yellow{background:var(--yellow)} .dot.red{background:var(--red)}
+  .reasons{color:var(--dim);font-size:12.5px}
+  .lvl{font-size:11px;color:var(--dim)}
+  footer{color:var(--dim);font-size:12px;margin-top:28px;text-align:center}
+  @media(max-width:560px){.verdict{flex-direction:column;align-items:flex-start;gap:8px} th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🚦 上线放行报告</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="verdict" id="verdict">
+    <div class="big" id="vbig"></div>
+    <div class="sum" id="vsum"></div>
+  </div>
+
+  <h2>关键指标</h2>
+  <div class="metrics" id="metrics"></div>
+
+  <h2>质量门禁</h2>
+  <table id="gates"><thead><tr><th>门禁项</th><th>实测</th><th>阈值</th><th>级别</th><th>结果</th></tr></thead><tbody></tbody></table>
+
+  <h2>风险雷达（<span id="riskby">按模块</span>）</h2>
+  <div id="risknote" class="reasons" style="margin:-6px 4px 12px"></div>
+  <table id="risks"><thead><tr><th id="rcol">模块</th><th>风险分</th><th>未关闭</th><th>高危(≤P2)</th><th>风险原因</th></tr></thead><tbody></tbody></table>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ====== 由 release-gate 技能填充 ====== */
+var DATA = {
+  scope: "产品：示例系统 / 迭代 v1.2",
+  preset: "上线门禁",
+  asof: "2026-08-08",
+  verdict: "red",
+  verdictText: "⛔ 暂不放行",
+  summary: "P2 遗留 3 个未清、缺陷关闭率未达 95%、近3天缺陷发散，建议修复后复评。",
+  metrics: { bugsTotal:120, bugsOpen:14, openP1:0, openP2:3, closeRate:0.883,
+             caseExec:0.96, casePass:0.972, smokePass:true, convNew:9, convClosed:6 },
+  gates: [
+    {name:"P1/P2 遗留缺陷", actual:"3 个", threshold:"= 0", pass:false, level:"red"},
+    {name:"缺陷关闭率",    actual:"88.3%", threshold:"≥ 95%", pass:false, level:"red"},
+    {name:"用例执行率",    actual:"96%",  threshold:"= 100%", pass:false, level:"yellow"},
+    {name:"用例通过率",    actual:"97.2%",threshold:"≥ 98%", pass:false, level:"red"},
+    {name:"冒烟用例全过",  actual:"是",   threshold:"是",    pass:true,  level:"red"},
+    {name:"缺陷收敛(近3天)",actual:"新增9/关闭6", threshold:"关闭≥新增", pass:false, level:"yellow"}
+  ],
+  risks: [
+    {module:"支付", score:34, level:"red",    open:6, p1p2:2, reasons:["P2 遗留 2 个","近3天新增>关闭","重开率偏高 0.4"]},
+    {module:"订单", score:18, level:"yellow", open:4, p1p2:1, reasons:["P2 遗留 1 个","缺陷密度 0.15"]},
+    {module:"登录", score:6,  level:"green",  open:2, p1p2:0, reasons:["仅低优缺陷，趋势收敛"]}
+  ]
+};
+/* ==================================== */
+
+(function(){
+  var d = DATA;
+  document.getElementById('meta').textContent = d.scope + " · " + d.preset + " · 生成于 " + d.asof;
+
+  var v = document.getElementById('verdict');
+  v.className = "verdict " + d.verdict;
+  document.getElementById('vbig').textContent = d.verdictText;
+  document.getElementById('vsum').textContent = d.summary || "";
+
+  function pct(x){ return (x==null)?"—":(Math.round(x*1000)/10)+"%"; }
+  var m = d.metrics || {};
+  var cards = [
+    ["缺陷总数", m.bugsTotal],
+    ["未关闭", m.bugsOpen],
+    ["P1 遗留", m.openP1],
+    ["P2 遗留", m.openP2],
+    ["缺陷关闭率", pct(m.closeRate)],
+    ["用例执行率", pct(m.caseExec)],
+    ["用例通过率", pct(m.casePass)],
+    ["冒烟", m.smokePass==null?"—":(m.smokePass?"全过":"有未过")],
+    ["收敛(近"+(m.convDays||3)+"天)", (m.convNew!=null?("+"+m.convNew+"/-"+m.convClosed):"—")]
+  ];
+  document.getElementById('metrics').innerHTML = cards.map(function(c){
+    return '<div class="m"><div class="k">'+c[0]+'</div><div class="v">'+(c[1]==null?"—":c[1])+'</div></div>';
+  }).join("");
+
+  var gb = document.querySelector('#gates tbody');
+  gb.innerHTML = (d.gates||[]).map(function(g){
+    var res = (g.pass===null||g.pass===undefined) ? '<span class="pill skip">无数据·跳过</span>'
+      : (g.pass ? '<span class="pill pass">通过</span>'
+      : (g.level==='yellow' ? '<span class="pill warn">未达(可带风险)</span>' : '<span class="pill fail">未通过</span>'));
+    var lvl = g.level==='red' ? '🔴 硬门禁' : '🟡 软门禁';
+    return '<tr><td>'+g.name+'</td><td>'+g.actual+'</td><td>'+g.threshold+'</td><td class="lvl">'+lvl+'</td><td>'+res+'</td></tr>';
+  }).join("");
+
+  if(d.riskBy) document.getElementById('riskby').textContent = d.riskBy;
+  if(d.riskColHeader) document.getElementById('rcol').textContent = d.riskColHeader;
+  document.getElementById('risknote').textContent = d.riskNote || "";
+
+  var rb = document.querySelector('#risks tbody');
+  rb.innerHTML = (d.risks||[]).map(function(r){
+    return '<tr><td><span class="dot '+r.level+'"></span>'+r.module+'</td>'
+      + '<td><b>'+r.score+'</b></td><td>'+r.open+'</td><td>'+(r.p1p2||0)+'</td>'
+      + '<td class="reasons">'+(r.reasons||[]).join('；')+'</td></tr>';
+  }).join("");
+
+  document.getElementById('foot').textContent =
+    "数据来源：禅道（只读）· 结论为辅助放行参考，不替代人工评审 · release-gate";
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《乌合之众》知识卡片</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg,#fdf0e6 0%,#e6f0fd 100%);
+    color:#2b2b3a; line-height:1.7; padding:16px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width: 640px; margin:0 auto; }
+
+  /* 封面 */
+  .cover {
+    background: linear-gradient(135deg,#ff9a76 0%,#ff6a88 55%,#a86bff 100%);
+    border-radius:28px; padding:34px 26px; color:#fff; text-align:center;
+    box-shadow:0 12px 30px rgba(255,106,136,.35); margin-bottom:22px; position:relative; overflow:hidden;
+  }
+  .cover::after{content:"👥";position:absolute;font-size:150px;right:-30px;bottom:-40px;opacity:.15;}
+  .cover .tag{display:inline-block;background:rgba(255,255,255,.25);padding:4px 14px;border-radius:20px;font-size:13px;margin-bottom:14px;}
+  .cover h1{font-size:34px;letter-spacing:2px;margin-bottom:6px;}
+  .cover .author{font-size:15px;opacity:.9;margin-bottom:16px;}
+  .cover .oneline{font-size:16px;background:rgba(0,0,0,.12);padding:12px 16px;border-radius:16px;display:inline-block;}
+
+  /* 版本切换 */
+  .switch{display:flex;gap:10px;margin-bottom:20px;}
+  .switch button{
+    flex:1;border:none;padding:14px;border-radius:18px;font-size:16px;font-weight:700;cursor:pointer;
+    transition:.2s;font-family:inherit;
+  }
+  .switch .on{background:#5b6cff;color:#fff;box-shadow:0 6px 16px rgba(91,108,255,.4);}
+  .switch .off{background:#fff;color:#8a8aa0;}
+
+  /* 卡片 */
+  .card{background:#fff;border-radius:22px;padding:22px 20px;margin-bottom:16px;box-shadow:0 6px 18px rgba(80,80,120,.08);}
+  .card h2{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .card h2 .emoji{font-size:24px;}
+  .card p{margin-bottom:10px;font-size:15px;color:#44445a;}
+  .pill{display:inline-block;background:#f0f0ff;color:#5b6cff;border-radius:12px;padding:3px 12px;font-size:13px;margin:3px 4px 3px 0;font-weight:600;}
+  .quote{background:linear-gradient(90deg,#fff6ec,#fff);border-left:5px solid #ff9a76;padding:12px 14px;border-radius:12px;margin:8px 0;font-size:14.5px;color:#5a4636;}
+  .num{display:inline-flex;width:26px;height:26px;background:#5b6cff;color:#fff;border-radius:50%;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-right:8px;}
+  .step{display:flex;align-items:flex-start;margin-bottom:12px;}
+  .step .txt{flex:1;}
+  .kid .card{background:#fffdf5;border:2px dashed #ffd36b;}
+  .kid .card h2{color:#e8820e;}
+  .big-emoji{font-size:40px;text-align:center;margin:6px 0;}
+  .foot{text-align:center;color:#9a9ab0;font-size:12px;padding:18px 0;}
+  .hidden{display:none;}
+  .story{background:#f5fff0;border-radius:16px;padding:14px;margin:10px 0;font-size:15px;color:#3a5a2a;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="cover">
+    <div class="tag">经典好书 · 群体心理学开山之作</div>
+    <h1>乌合之众</h1>
+    <div class="author">[法] 古斯塔夫·勒庞　著</div>
+    <div class="oneline">💡 一个人可能很聪明，一群人却可能很盲目</div>
+  </div>
+
+  <div class="switch">
+    <button id="btnAdult" class="on" onclick="show('adult')">👤 大人版</button>
+    <button id="btnKid" class="off" onclick="show('kid')">🧒 儿童版</button>
+  </div>
+
+  <!-- ================= 大人版 ================= -->
+  <div id="adult">
+
+    <div class="card">
+      <h2><span class="emoji">📖</span>这本书讲了什么</h2>
+      <p>《乌合之众》研究的是：<b>当人们聚成一个"群体"时，心理会发生什么变化</b>。勒庞发现，一个理性、有教养的人，一旦融入群体，往往会变得情绪化、易冲动、失去独立判断——群体有它自己的一套"心智"，和其中任何一个个体都不一样。</p>
+      <p>它是社会心理学的奠基之作，深刻影响了后世对大众运动、舆论、营销、政治的理解。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🧠</span>群体的几个典型特征</h2>
+      <span class="pill">个性消失</span><span class="pill">智力下降</span>
+      <span class="pill">情绪化·走极端</span><span class="pill">易受暗示</span>
+      <span class="pill">轻信谣言</span><span class="pill">渴望服从领袖</span>
+      <span class="pill">重形象不重逻辑</span><span class="pill">力量感膨胀</span>
+      <p style="margin-top:12px;">进入群体后，人会把"我"藏起来，跟着大家走；理性变弱，情绪被点燃，还会觉得"法不责众"而更大胆。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🧵</span>全书逻辑脉络</h2>
+      <div class="step"><span class="num">1</span><div class="txt"><b>群体的心理</b>：群体如何形成，有哪些共同的心理特征（无意识、情绪化、易受暗示）。</div></div>
+      <div class="step"><span class="num">2</span><div class="txt"><b>群体的意见与信念</b>：什么在左右群体——种族、传统、时间、领袖、以及"断言·重复·传染"三大手段。</div></div>
+      <div class="step"><span class="num">3</span><div class="txt"><b>不同群体的分类</b>：选民群体、陪审团、议会等，各自如何被群体心理支配。</div></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🗝️</span>领袖如何操控群体</h2>
+      <p>勒庞点出三件"法宝"：</p>
+      <span class="pill">断言（说得斩钉截铁）</span>
+      <span class="pill">重复（反复灌输）</span>
+      <span class="pill">传染（一个带一个）</span>
+      <p style="margin-top:10px;">这也是今天广告、舆论、带货的底层逻辑——看懂了，就不容易被牵着走。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">✨</span>热门金句</h2>
+      <div class="quote">群体最想得到的，并不是自由，而是被奴役。他们非常渴望服从，本能地臣服于自称为他们领袖的人。</div>
+      <div class="quote">一人独处时，他可能是个有教养的人；一旦加入群体，他便成了一个野蛮人。</div>
+      <div class="quote">影响大众想象力的，不是事实本身，而是它所扩散和传播的方式。</div>
+      <div class="quote">群体不擅讲理，却善于行动。</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🎯</span>它给我们的启示</h2>
+      <p>· 面对"大家都这么说"时，多问一句：<b>这是我的判断，还是被裹挟的？</b></p>
+      <p>· 情绪越被点燃、口号越简单响亮时，越要警惕。</p>
+      <p>· 保持独立思考，不做"乌合之众"里那个失去自己的人。</p>
+    </div>
+
+  </div>
+
+  <!-- ================= 儿童版 ================= -->
+  <div id="kid" class="kid hidden">
+
+    <div class="card">
+      <h2><span class="emoji">🐑</span>一句话说清楚</h2>
+      <div class="big-emoji">🧍➡️👥</div>
+      <p>一个人的时候，我们会自己动脑筋想事情。可是当好多好多人挤在一起、变成一大群的时候，大家很容易<b>不动脑子，跟着别人一起冲</b>——这本书就是讲这个有趣又要小心的现象。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🍦</span>小故事听一听</h2>
+      <div class="story">
+        操场上，一个小朋友突然大喊："快跑！有大狗！"其实根本没有狗。可是大家一看别人都在跑，也<b>不问为什么就跟着跑</b>，越跑越怕，越怕越跑。<br><br>
+        等停下来才发现：咦，狗呢？——原来根本没有狗，大家只是<b>跟着人群瞎跑</b>了。
+      </div>
+      <p>这就是"人多的时候容易失去自己的判断"。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🎈</span>人多了会变成什么样</h2>
+      <p>🙈 <b>不爱动脑</b>：别人做啥我做啥</p>
+      <p>🔥 <b>容易激动</b>：一下子就特别兴奋或特别生气</p>
+      <p>👂 <b>特别好骗</b>：听到啥就信啥，不去查真假</p>
+      <p>💪 <b>觉得自己力气很大</b>：因为"大家都这样"，就更大胆</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🦉</span>小猫头鹰的悄悄话</h2>
+      <div class="story">
+        下次当你看到"大家都在做一件事"的时候，先停一秒，问问自己三个问题：<br>
+        1️⃣ 这件事<b>对不对</b>？<br>
+        2️⃣ 这是<b>我真的想做</b>，还是只是跟着大家？<br>
+        3️⃣ 有没有人在骗大家？<br><br>
+        能自己动脑筋、不盲目跟风的小朋友，最勇敢也最聪明！ 🌟
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🌱</span>记住这句话</h2>
+      <div class="big-emoji">🧠✨</div>
+      <p style="text-align:center;font-size:17px;font-weight:700;color:#e8820e;">"人多的时候，更要带上自己的脑袋。"</p>
+    </div>
+
+  </div>
+
+  <div class="foot">📚 《乌合之众》知识卡片 · 供学习分享 · 金句摘自微信读书热门划线</div>
+
+</div>
+
+<script>
+  function show(v){
+    var a=document.getElementById('adult'),k=document.getElementById('kid');
+    var ba=document.getElementById('btnAdult'),bk=document.getElementById('btnKid');
+    if(v==='adult'){a.classList.remove('hidden');k.classList.add('hidden');ba.className='on';bk.className='off';}
+    else{k.classList.remove('hidden');a.classList.add('hidden');bk.className='on';ba.className='off';}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+</body>
+</html>

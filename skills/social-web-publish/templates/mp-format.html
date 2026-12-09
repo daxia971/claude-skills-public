@@ -1,0 +1,46 @@
+<!-- 公众号排版模板（内联样式版）
+     用法：Claude 生成正文时套用下面的片段，替换文字内容后拼成完整 HTML，
+     经 execCommand('insertHTML') 灌进 mp 编辑器。
+     铁律：公众号编辑器会过滤 class / <style> / 外部CSS / position 等，
+     只有内联 style 能活下来。所有样式必须写在 style="" 里。
+     主色默认 #c14f3a（暖砖红，配「<公众号名>」），整篇只用这一个强调色。
+-->
+
+<!-- ① 开头引导语（小字、灰色、居中，一两句钩子） -->
+<section style="text-align:center;margin:8px 0 24px;">
+  <p style="font-size:14px;color:#999;letter-spacing:1px;line-height:1.8;">这里放一句引导语或副标题</p>
+</section>
+
+<!-- ② 小标题（左侧色块竖条 + 加粗，代替干巴巴的「一、二、三」） -->
+<section style="margin:32px 0 16px;">
+  <p style="border-left:4px solid #c14f3a;padding-left:12px;font-size:17px;font-weight:bold;color:#333;line-height:1.5;">小标题文字</p>
+</section>
+
+<!-- ③ 正文段落（15px、行高1.75、深灰不纯黑、两端留呼吸感） -->
+<p style="font-size:15px;color:#3f3f3f;line-height:1.75;letter-spacing:0.5px;margin:0 0 16px;">正文段落文字。每段 2-4 行手机屏为宜，别堆大段。</p>
+
+<!-- ④ 重点句（正文里局部强调，别整段加粗） -->
+<p style="font-size:15px;color:#3f3f3f;line-height:1.75;letter-spacing:0.5px;margin:0 0 16px;">前半句正常，<strong style="color:#c14f3a;">重点半句用主色加粗</strong>，后半句正常。</p>
+
+<!-- ⑤ 金句卡 / 引用块（浅底 + 左竖线，一篇 1-2 个就够） -->
+<section style="background:#faf6f1;border-left:3px solid #c14f3a;padding:14px 16px;margin:20px 0;">
+  <p style="font-size:14px;color:#7a6a5b;line-height:1.8;margin:0;">"金句或引用放这里，别太长，一两句。"</p>
+</section>
+
+<!-- ⑥ 分割线（章节之间用，比一条黑线柔和） -->
+<section style="text-align:center;margin:28px 0;">
+  <p style="color:#d8cfc4;font-size:12px;letter-spacing:6px;margin:0;">· · ·</p>
+</section>
+
+<!-- ⑦ 有序要点（手工编号 + 缩进，别用 <ol>，编辑器渲染不稳） -->
+<p style="font-size:15px;color:#3f3f3f;line-height:1.75;margin:0 0 10px;"><strong style="color:#c14f3a;">1.</strong> 第一点内容</p>
+<p style="font-size:15px;color:#3f3f3f;line-height:1.75;margin:0 0 10px;"><strong style="color:#c14f3a;">2.</strong> 第二点内容</p>
+
+<!-- ⑧ 图片说明（配图下面一行小字） -->
+<p style="text-align:center;font-size:12px;color:#b0b0b0;margin:6px 0 20px;">▲ 图片说明文字</p>
+
+<!-- ⑨ 结尾互动段（提问 + 引导，浅色小字收尾） -->
+<section style="margin-top:36px;">
+  <p style="font-size:15px;color:#3f3f3f;line-height:1.75;margin:0 0 16px;">结尾抛一个具体问题，邀请评论区聊。</p>
+  <p style="text-align:center;font-size:13px;color:#999;margin-top:24px;">— 完 —</p>
+</section>
